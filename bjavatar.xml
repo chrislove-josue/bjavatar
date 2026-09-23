@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zimlet name="bjavatar" version="1.0.0" description="Avatar/Photo de profil pour Zimbra">
+
+    <!--
+        handlerObject : déclare la classe JS qui implémente le cycle de vie du Zimlet.
+        Sans cette balise, Zimbra charge le JS mais n'instancie jamais BjAvatarZimlet
+        et n'appelle jamais init() — le Zimlet reste muet.
+    -->
+    <handlerObject>BjAvatarZimlet</handlerObject>
+
+    <!-- Panneau latéral (icône cliquable) -->
+    <zimletPanelItem label="Mon Avatar" tooltip="Gérer ma photo de profil" icon="bjAvatar-panelIcon">
+    </zimletPanelItem>
+
+    <!-- JavaScript principal -->
+    <include>bjavatar.js</include>
+
+    <!-- Feuille de styles -->
+    <includeCSS>bjavatar.css</includeCSS>
+
+    <!-- Propriétés persistées par utilisateur -->
+    <userProperties>
+        <property name="avatarData"    type="string" label="Données de l'avatar (base64)" />
+        <property name="avatarUpdated" type="string" label="Date de mise à jour" />
+    </userProperties>
+
+</zimlet>
